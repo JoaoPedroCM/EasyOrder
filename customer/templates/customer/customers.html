@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<p><a href="{% url 'customer_create' %}" class="link-primary">Novo Cliente <i class="bi bi-plus"></i></a></p>
+
+<div class="border rounded-3 overflow-auto">
+    <table class="table table-striped mb-0">
+    <thead>
+        <tr>
+        <th scope="col">Nome</th>
+        <th scope="col">Email</th>
+        <th scope="col">Telefone</th>
+        <th scope="col">Endereço</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for customer in customers %}
+        <tr>
+            <td>{{ customer.name }}</td>
+            <td>{{ customer.email }}</td>
+            <td>{{ customer.phone_number }}</td>
+            <td>{{ customer.address }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+    </table>
+</div>
+{% endblock %}
