@@ -1,5 +1,6 @@
 from django.shortcuts import render, redirect
 from .models import Customer
+import re
 
 # Create your views here.
 def customers(request):
@@ -8,10 +9,10 @@ def customers(request):
 
 def create_customer(request):
     if request.method == 'POST':
-        name = request.POST.get('customer_name')
-        email = request.POST.get('customer_email')
-        phone = request.POST.get('customer_phone')
-        address = request.POST.get('customer_adress')
+        name = request.POST.get('customer_name', '').strip().title()
+        email = request.POST.get('customer_email', '').strip().lower()
+        phone = re.sub(r'\D', '', request.POST.get('customer_phone', ''))
+        address = request.POST.get('customer_adress', '').strip().title()
 
 
         Customer.objects.create(

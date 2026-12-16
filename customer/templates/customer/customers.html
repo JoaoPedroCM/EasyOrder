@@ -7,19 +7,30 @@
     <table class="table table-striped mb-0">
     <thead>
         <tr>
-        <th scope="col">Nome</th>
-        <th scope="col">Email</th>
-        <th scope="col">Telefone</th>
-        <th scope="col">Endereço</th>
+        <th scope="col" class="text-center">Nome</th>
+        <th scope="col" class="text-center">Email</th>
+        <th scope="col" class="text-center">Telefone</th>
+        <th scope="col" class="text-center">Endereço</th>
+        <th scope="col" class="text-center" colspan="2">Ações</th>
         </tr>
     </thead>
     <tbody>
         {% for customer in customers %}
         <tr>
-            <td>{{ customer.name }}</td>
-            <td>{{ customer.email }}</td>
-            <td>{{ customer.phone_number }}</td>
-            <td>{{ customer.address }}</td>
+            <td class="text-center">{{ customer.name }}</td>
+            <td class="text-center">{{ customer.email }}</td>
+            <td class="text-center">
+                {% if customer.phone_number|length == 11 %}
+                    ({{ customer.phone_number|slice:":2" }}) {{ customer.phone_number|slice:"2:7" }}-{{ customer.phone_number|slice:"7:" }}
+                {% elif customer.phone_number|length == 10 %}
+                    ({{ customer.phone_number|slice:":2" }}) {{ customer.phone_number|slice:"2:6" }}-{{ customer.phone_number|slice:"6:" }}
+                {% else %}
+                    {{ customer.phone_number }}
+                {% endif %}
+            </td>
+            <td class="text-center">{{ customer.address }}</td>
+            <td><a href="" class="link-success text-center"><i class="bi bi-pencil-square"></i><span class="visually-hidden">Editar</span></a></td>
+            <td><a href="" class="link-danger text-center"><i class="bi bi-trash"></i><span class="visually-hidden">Excluir</span></a></td>
         </tr>
         {% endfor %}
     </tbody>
