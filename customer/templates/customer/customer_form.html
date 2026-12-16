@@ -1,1 +1,43 @@
-adicionar novo cliente
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-5">
+
+      <h2 class="mb-4 text-center">Cadastro de Clientes</h2>
+
+      <form method="post">
+        {% csrf_token %}
+
+        <div class="mb-3">
+          <label for="customer_name" class="form-label">Nome</label>
+          <input type="text" class="form-control" id="customer_name" name="customer_name" placeholder="Digite seu nome">
+        </div>
+
+        <div class="mb-3">
+          <label for="customer_email" class="form-label">Email</label>
+          <input type="email" class="form-control" id="customer_email" name="customer_email" aria-describedby="emailHelp" placeholder="Digite seu email">
+        </div>
+
+        <div class="mb-3">
+          <label for="customer_phone" class="form-label">Telefone</label>
+          <input type="text" class="form-control" id="customer_phone" name="customer_phone" placeholder="Digite seu telefone">
+        </div>
+
+        <div class="mb-3">
+          <label for="customer_adress" class="form-label">Endereço</label>
+          <input type="text" class="form-control" id="customer_adress" name="customer_adress" placeholder="Digite seu endereço">
+        </div>
+
+        <div class="d-flex justify-content-center gap-3 mt-4">
+            <a href="{% url 'customers' %}" class="btn btn-outline-danger" style="min-width: 110px; font-weight: bold;">Cancelar</a>
+            <button type="reset" class="btn btn-outline-secondary" style="min-width: 110px; font-weight: bold;">Limpar</button>
+            <button type="submit" class="btn btn-outline-success" style="min-width: 110px; font-weight: bold;">Salvar</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
