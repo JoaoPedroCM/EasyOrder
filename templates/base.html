@@ -13,7 +13,7 @@
     {% block extra_css %}{% endblock %}
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom">
+    <nav class="navbar navbar-expand-lg border-bottom shadow-sm" style="background-color: #0F766E;" data-bs-theme="dark">
         <div class="container-fluid">
             <!-- Nome/Logo EasyOrder -->
             <a class="navbar-brand fw-bold" href="/">EasyOrder</a>
@@ -43,11 +43,12 @@
 
                 <!-- Dropdown de Perfil no canto direito -->
                 <div class="dropdown">
-                    <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <button class="btn btn-outline-light dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-person-circle me-1"></i>
                         Perfil
                     </button>
                     <!-- dropdown-menu-end garante que o menu abra alinhado à direita sem cortar na tela -->
-                    <ul class="dropdown-menu dropdown-menu-end">
+                    <ul class="dropdown-menu dropdown-menu-end" data-bs-theme="light">
                         <li><a class="dropdown-item text-danger" href="#">Sair</a></li>
                     </ul>
                 </div>
