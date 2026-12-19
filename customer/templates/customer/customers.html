@@ -30,7 +30,7 @@
             </td>
             <td class="text-center">{{ customer.address }}</td>
             <td><a href="{% url 'edit_customer' customer.id %}" class="link-success text-center"><i class="bi bi-pencil-square"></i><span class="visually-hidden">Editar</span></a></td>
-            <td><a href="" class="link-danger text-center"><i class="bi bi-trash"></i><span class="visually-hidden">Excluir</span></a></td>
+            <td><form action="{% url 'delete_customer' customer.id %}" method="post" class="d-inline">{% csrf_token %}<button type="submit" class="btn btn-link link-danger p-0 border-0 align-baseline" onclick="return confirm('Tem certeza que deseja excluir {{ customer.name|escapejs }}?')"><i class="bi bi-trash"></i><span class="visually-hidden">Excluir</span></button></form></td>
         </tr>
         {% endfor %}
     </tbody>

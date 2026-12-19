@@ -32,3 +32,11 @@ def edit_customer(request, customer_id):
         'form': form,
         'customer': customer
     })
+
+def delete_customer(request, customer_id):
+    customer = get_object_or_404(Customer, id=customer_id)
+    
+    if request.method == 'POST':
+        customer.delete()
+        
+    return redirect('customers')
